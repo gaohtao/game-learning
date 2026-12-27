@@ -18,6 +18,7 @@
 | 坦克大战 | [`game-tank/`](game-tank/) | 本地桌面版坦克大战。10 个关卡，支持手动、自动运行和 A* 寻敌，并讲解分层绘图与碰撞。 |
 | 捕鱼大作战 | [`game-fishing/`](game-fishing/) | 本地桌面版捕鱼。可更换背景，1.0 手动开炮，2.0 自动捕鱼并计算提前量。 |
 | 雷霆战机 | [`game-thunder/`](game-thunder/) | 本地桌面版纵版射击。5 关 Boss，P/B 道具升级，地图滚动，可随时切换自动。 |
+| 贪吃蛇 | [`game-snake/`](game-snake/) | 本地桌面版彩色贪吃蛇。1.0 手动，2.0 自动寻路，并讲解队列运动模型。 |
 
 ### 2048
 
@@ -146,3 +147,19 @@ python3 run.py
 
 - **教学重点**：滚动地图与坐标系，多种子弹与矩形碰撞，自动躲避与瞄准。
 - **文档**：见 `game-thunder/README.md` 与 `game-thunder/docs/`。
+
+### 贪吃蛇
+
+- **名称**：贪吃蛇小游戏
+- **目录**：`game-snake/`
+- **简介**：彩色贪吃蛇。1.0 手动转向，2.0 自动寻路。界面按 2 倍分辨率绘制。
+- **运行**：
+
+```bash
+cd game-snake
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：蛇怎样用队列移动，自动模式怎样寻路并检查安全空间。
+- **文档**：见 `game-snake/README.md` 与 `game-snake/docs/`。
