@@ -15,6 +15,7 @@
 | 推箱子 | [`game-sokoban/`](game-sokoban/) | 本地桌面版推箱子。包含 20 个关卡，用集合、栈和广度优先搜索讲解局面表示与自动求解。 |
 | 华容道 | [`game-klotski/`](game-klotski/) | 本地桌面版华容道。包含 20 种开局，用棋子坐标讲解局面映射，并提供深度优先、广度优先和 A* 求解。 |
 | 俄罗斯方块 | [`game-tetris/`](game-tetris/) | 本地桌面版俄罗斯方块。速度 5 档，经典款 7 种、扩展款 25 种，带消除动画和 AI 自动演示。 |
+| 坦克大战 | [`game-tank/`](game-tank/) | 本地桌面版坦克大战。10 个关卡，支持手动、自动运行和 A* 寻敌，并讲解分层绘图与碰撞。 |
 
 ### 2048
 
@@ -95,3 +96,19 @@ python3 run.py
 
 - **教学重点**：棋盘如何映射成二维数组，方块如何旋转，AI 如何给落点打分。
 - **文档**：见 `game-tetris/README.md` 与 `game-tetris/docs/`。
+
+### 坦克大战
+
+- **名称**：坦克大战小游戏
+- **目录**：`game-tank/`
+- **简介**：10 个关卡。1.0 手动，2.0 自动运行，3.0 用 A* 寻敌。界面按 2 倍分辨率绘制。
+- **运行**：
+
+```bash
+cd game-tank
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：分层绘图、子弹矩形碰撞、A* 寻路。
+- **文档**：见 `game-tank/README.md` 与 `game-tank/docs/`。
