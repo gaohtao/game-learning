@@ -16,6 +16,7 @@
 | 华容道 | [`game-klotski/`](game-klotski/) | 本地桌面版华容道。包含 20 种开局，用棋子坐标讲解局面映射，并提供深度优先、广度优先和 A* 求解。 |
 | 俄罗斯方块 | [`game-tetris/`](game-tetris/) | 本地桌面版俄罗斯方块。速度 5 档，经典款 7 种、扩展款 25 种，带消除动画和 AI 自动演示。 |
 | 坦克大战 | [`game-tank/`](game-tank/) | 本地桌面版坦克大战。10 个关卡，支持手动、自动运行和 A* 寻敌，并讲解分层绘图与碰撞。 |
+| 捕鱼大作战 | [`game-fishing/`](game-fishing/) | 本地桌面版捕鱼。可更换背景，1.0 手动开炮，2.0 自动捕鱼并计算提前量。 |
 
 ### 2048
 
@@ -112,3 +113,19 @@ python3 run.py
 
 - **教学重点**：分层绘图、子弹矩形碰撞、A* 寻路。
 - **文档**：见 `game-tank/README.md` 与 `game-tank/docs/`。
+
+### 捕鱼大作战
+
+- **名称**：捕鱼大作战小游戏
+- **目录**：`game-fishing/`
+- **简介**：参考捕鱼达人的炮台瞄准玩法。可更换背景。1.0 手动开炮，2.0 自动捕鱼并计算提前量。界面按 2 倍分辨率绘制。
+- **运行**：
+
+```bash
+cd game-fishing
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：鱼群怎样用位置和速度表示，自动模式怎样用截击方程计算提前量。
+- **文档**：见 `game-fishing/README.md` 与 `game-fishing/docs/`。
