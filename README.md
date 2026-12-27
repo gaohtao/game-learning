@@ -4,11 +4,14 @@
 
 仓库地址：https://github.com/gaohtao/game-learning.git
 
+开发计划见 [`docs/plan/`](docs/plan/)。
+
 ## 子项目
 
 | 名称 | 目录 | 简介 |
 | --- | --- | --- |
 | 2048 | [`game-2048/`](game-2048/) | 本地桌面版经典 2048。用 4×4 棋盘讲解二维数组、栈和局面映射，并带有自动演示与“下一步”提示。 |
+| 扫雷 | [`game-minesweeper/`](game-minesweeper/) | 本地桌面版扫雷。可选三种棋盘和三档难度，带计时与记录；用八邻域映射和递归展开讲解数据结构，并提供自动演示与下一步提示。 |
 
 ### 2048
 
@@ -25,3 +28,19 @@ python3 run.py
 
 - **教学重点**：局面如何映射成二维数组，移动和合并如何改写数组，悔棋如何用栈恢复上一局面。
 - **文档**：见 `game-2048/README.md` 与 `game-2048/docs/`。
+
+### 扫雷
+
+- **名称**：扫雷小游戏
+- **目录**：`game-minesweeper/`
+- **简介**：经典扫雷。支持大中小棋盘、高中低难度、计时、分数记录和时间记录。2.0 提供自动演示和玩家下一步提示。
+- **运行**：
+
+```bash
+cd game-minesweeper
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：格子如何映射到二维数组，八邻域如何计数，空白区域如何递归展开。
+- **文档**：见 `game-minesweeper/README.md` 与 `game-minesweeper/docs/`。
