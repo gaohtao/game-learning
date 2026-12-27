@@ -17,6 +17,7 @@
 | 俄罗斯方块 | [`game-tetris/`](game-tetris/) | 本地桌面版俄罗斯方块。速度 5 档，经典款 7 种、扩展款 25 种，带消除动画和 AI 自动演示。 |
 | 坦克大战 | [`game-tank/`](game-tank/) | 本地桌面版坦克大战。10 个关卡，支持手动、自动运行和 A* 寻敌，并讲解分层绘图与碰撞。 |
 | 捕鱼大作战 | [`game-fishing/`](game-fishing/) | 本地桌面版捕鱼。可更换背景，1.0 手动开炮，2.0 自动捕鱼并计算提前量。 |
+| 雷霆战机 | [`game-thunder/`](game-thunder/) | 本地桌面版纵版射击。5 关 Boss，P/B 道具升级，地图滚动，可随时切换自动。 |
 
 ### 2048
 
@@ -129,3 +130,19 @@ python3 run.py
 
 - **教学重点**：鱼群怎样用位置和速度表示，自动模式怎样用截击方程计算提前量。
 - **文档**：见 `game-fishing/README.md` 与 `game-fishing/docs/`。
+
+### 雷霆战机
+
+- **名称**：雷霆战机小游戏
+- **目录**：`game-thunder/`
+- **简介**：单人纵版射击。5 个关卡，每关一名 Boss。多种子弹，可吃 P/B 道具并升级。地图滚动。1.0 手动，2.0 可随时切换自动。界面按 2 倍分辨率绘制。
+- **运行**：
+
+```bash
+cd game-thunder
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：滚动地图与坐标系，多种子弹与矩形碰撞，自动躲避与瞄准。
+- **文档**：见 `game-thunder/README.md` 与 `game-thunder/docs/`。
