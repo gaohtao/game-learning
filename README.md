@@ -20,6 +20,7 @@
 | 雷霆战机 | [`game-thunder/`](game-thunder/) | 本地桌面版纵版射击。5 关 Boss，P/B 道具升级，地图滚动，可随时切换自动。 |
 | 贪吃蛇 | [`game-snake/`](game-snake/) | 本地桌面版彩色贪吃蛇。1.0 手动，2.0 自动寻路，并讲解队列运动模型。 |
 | 斗地主 | [`game-doudizhu/`](game-doudizhu/) | 本地桌面版斗地主。1.0 手动，2.0 自动，讲解状态机、牌型扫描和手牌价值。 |
+| 五子棋 | [`game-gomoku/`](game-gomoku/) | 本地桌面版五子棋。1.0 人机对战，2.0 自动对弈，讲解棋盘模型和搜索选点。 |
 
 ### 2048
 
@@ -180,3 +181,19 @@ python3 run.py
 
 - **教学重点**：状态机与出牌轮转，牌型扫描，手牌价值与叫分跟牌。
 - **文档**：见 `game-doudizhu/README.md` 与 `game-doudizhu/docs/`。
+
+### 五子棋
+
+- **名称**：五子棋小游戏
+- **目录**：`game-gomoku/`
+- **简介**：15×15 五子棋。1.0 玩家执黑与电脑对战，2.0 双方自动对弈。界面按 2 倍分辨率绘制。
+- **运行**：
+
+```bash
+cd game-gomoku
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：棋盘二维数组与胜负判定，电脑怎样搜索选点并预判对手。
+- **文档**：见 `game-gomoku/README.md` 与 `game-gomoku/docs/`。
