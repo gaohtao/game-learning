@@ -14,6 +14,7 @@
 | 扫雷 | [`game-minesweeper/`](game-minesweeper/) | 本地桌面版扫雷。可选三种棋盘和三档难度，带计时与记录；用八邻域映射和递归展开讲解数据结构，并提供自动演示与下一步提示。 |
 | 推箱子 | [`game-sokoban/`](game-sokoban/) | 本地桌面版推箱子。包含 20 个关卡，用集合、栈和广度优先搜索讲解局面表示与自动求解。 |
 | 华容道 | [`game-klotski/`](game-klotski/) | 本地桌面版华容道。包含 20 种开局，用棋子坐标讲解局面映射，并提供深度优先、广度优先和 A* 求解。 |
+| 俄罗斯方块 | [`game-tetris/`](game-tetris/) | 本地桌面版俄罗斯方块。速度 5 档，经典款 7 种、扩展款 25 种，带消除动画和 AI 自动演示。 |
 
 ### 2048
 
@@ -78,3 +79,19 @@ python3 run.py
 
 - **教学重点**：棋子坐标如何映射到棋盘，悔棋如何用栈恢复，三种搜索如何找通路。
 - **文档**：见 `game-klotski/README.md` 与 `game-klotski/docs/`。
+
+### 俄罗斯方块
+
+- **名称**：俄罗斯方块小游戏
+- **目录**：`game-tetris/`
+- **简介**：经典俄罗斯方块。速度 5 档，方块彩色。经典款 7 种，扩展款 25 种。支持消除动画、最高分和 AI 自动演示。界面按 2 倍分辨率绘制。
+- **运行**：
+
+```bash
+cd game-tetris
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：棋盘如何映射成二维数组，方块如何旋转，AI 如何给落点打分。
+- **文档**：见 `game-tetris/README.md` 与 `game-tetris/docs/`。
