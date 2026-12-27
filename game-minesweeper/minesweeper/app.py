@@ -19,8 +19,15 @@ from minesweeper.solver import choose_action
 from minesweeper.storage import record_key
 
 FPS = 60
-MENU_SIZE = (760, 680)
+SCALE = 2
 AUTO_STEP_MS = 450
+
+
+def s(value: int) -> int:
+    return value * SCALE
+
+
+MENU_SIZE = (s(760), s(680))
 
 MENU = "MENU"
 PLAYING = "PLAYING"
@@ -74,12 +81,15 @@ class GameApp:
         pygame.display.set_caption("扫雷")
         self.screen = pygame.display.set_mode(MENU_SIZE)
         self.clock = pygame.time.Clock()
-        font_path = str(find_chinese_font())
-        self.font_title = pygame.font.Font(font_path, 48)
-        self.font_large = pygame.font.Font(font_path, 28)
-        self.font_mid = pygame.font.Font(font_path, 22)
-        self.font_small = pygame.font.Font(font_path, 16)
-        self.font_cell = pygame.font.Font(font_path, 18)
+        self.font_path = str(find_chinese_font())
+        self.font_title = pygame.font.Font(self.font_path, s(48))
+        self.font_large = pygame.font.Font(self.font_path, s(28))
+        self.font_mid = pygame.font.Font(self.font_path, s(22))
+        self.font_small = pygame.font.Font(self.font_path, s(16))
+        self.font_cell = pygame.font.Font(self.font_path, 18)
+        self.play_font_large = pygame.font.Font(self.font_path, s(28))
+        self.play_font_mid = pygame.font.Font(self.font_path, s(22))
+        self.play_font_small = pygame.font.Font(self.font_path, s(16))
         self.session = session or GameSession(record_path=record_path)
         self.state = MENU
         self.running = True
@@ -93,9 +103,9 @@ class GameApp:
         self.last_ai_tick = 0
         self.hint_enabled = True
         self.hint_action = None
-        self.origin_x = 24
-        self.origin_y = 120
-        self.cell = 32
+        self.origin_x = s(24)
+        self.origin_y = s(120)
+        self.cell = s(32)
         self.window_size = MENU_SIZE
 
     def start_game(self, auto_demo: bool = False) -> None:
@@ -308,8 +318,8 @@ class GameApp:
                 self._draw_footer()
                 status = self.ai_status if self.auto_demo else self.hint_text()
                 if status:
-                    hint = self.font_small.render(status, True, HINT)
-                    self.screen.blit(hint, hint.get_rect(center=(self.window_size[0] // 2, 96)))
+                    hint = self.play_font_small.render(status, True, HINT)
+                    self.screen.blit(hint, hint.get_rect(center=(self.window_size[0] // 2, s(96))))
             if self.state == PAUSED:
                 self._draw_overlay(
                     "已暂停",
@@ -339,18 +349,18 @@ class GameApp:
         pygame.quit()
 
     def _draw_menu(self) -> None:
-        self._blit_center("扫雷", self.font_title, TEXT_DARK, 70)
-        self._blit_center("翻开安全格，标出地雷", self.font_mid, TEXT_DARK, 120)
-        self._blit_center("选择棋盘", self.font_mid, TEXT_DARK, 170)
+        self._blit_center("扫雷", self.font_title, TEXT_DARK, s(70))
+        self._blit_center("翻开安全格，标出地雷", self.font_mid, TEXT_DARK, s(120))
+        self._blit_center("选择棋盘", self.font_mid, TEXT_DARK, s(170))
         self._draw_choice_row(
-            200,
+            s(200),
             [("size-small", "小 9×9"), ("size-medium", "中 16×16"), ("size-large", "大 16×30")],
             current=f"size-{self.size}",
         )
-        self._blit_center("选择难度", self.font_mid, TEXT_DARK, 270)
+        self._blit_center("选择难度", self.font_mid, TEXT_DARK, s(270))
         mines = mine_count_for(self.size, self.difficulty)
         self._draw_choice_row(
-            300,
+            s(300),
             [("diff-low", "低"), ("diff-medium", "中"), ("diff-high", "高")],
             current=f"diff-{self.difficulty}",
         )
@@ -358,37 +368,38 @@ class GameApp:
             f"当前：{SIZE_LABELS[self.size]}棋盘 / {DIFFICULTY_LABELS[self.difficulty]}难度 / {mines} 雷",
             self.font_small,
             TEXT_DARK,
-            360,
+            s(360),
         )
         record = self.session.records.get(record_key(self.size, self.difficulty), {})
         best_score = record.get("best_score", "暂无")
         best_time = self._format_time(record["best_time"]) if "best_time" in record else "暂无"
-        self._blit_center(f"最佳分数 {best_score}    最佳时间 {best_time}", self.font_small, TEXT_DARK, 388)
-        self._add_button("start", "开始游戏", pygame.Rect(280, 430, 200, 46))
-        self._add_button("auto", "自动演示", pygame.Rect(280, 488, 200, 46))
-        self._add_button("records", "查看记录", pygame.Rect(280, 546, 200, 46))
-        self._add_button("quit", "退出", pygame.Rect(280, 604, 200, 46))
+        self._blit_center(f"最佳分数 {best_score}    最佳时间 {best_time}", self.font_small, TEXT_DARK, s(388))
+        button_x = (self.window_size[0] - s(200)) // 2
+        self._add_button("start", "开始游戏", pygame.Rect(button_x, s(430), s(200), s(46)))
+        self._add_button("auto", "自动演示", pygame.Rect(button_x, s(488), s(200), s(46)))
+        self._add_button("records", "查看记录", pygame.Rect(button_x, s(546), s(200), s(46)))
+        self._add_button("quit", "退出", pygame.Rect(button_x, s(604), s(200), s(46)))
 
     def _draw_choice_row(self, y: int, items: list[tuple[str, str]], current: str) -> None:
-        width = 140
-        gap = 16
+        width = s(140)
+        gap = s(16)
         total = len(items) * width + (len(items) - 1) * gap
         x = (self.window_size[0] - total) // 2
         for name, label in items:
-            rect = pygame.Rect(x, y, width, 42)
+            rect = pygame.Rect(x, y, width, s(42))
             color = BUTTON_ACTIVE if name == current else BUTTON
-            pygame.draw.rect(self.screen, color, rect, border_radius=6)
+            pygame.draw.rect(self.screen, color, rect, border_radius=s(6))
             text = self.font_mid.render(label, True, BUTTON_TEXT)
             self.screen.blit(text, text.get_rect(center=rect.center))
             self.buttons.append(Button(name, label, rect))
             x += width + gap
 
     def _draw_records(self) -> None:
-        self._blit_center("最佳记录", self.font_title, TEXT_DARK, 60)
-        y = 120
+        self._blit_center("最佳记录", self.font_title, TEXT_DARK, s(60))
+        y = s(120)
         header = self.font_small.render("组合                  最佳分数        最佳时间", True, TEXT_DARK)
         self.screen.blit(header, header.get_rect(center=(self.window_size[0] // 2, y)))
-        y += 36
+        y += s(36)
         for size in ("small", "medium", "large"):
             for difficulty in ("low", "medium", "high"):
                 record = self.session.records.get(record_key(size, difficulty), {})
@@ -400,12 +411,13 @@ class GameApp:
                 )
                 text = self.font_mid.render(line, True, TEXT_DARK)
                 self.screen.blit(text, text.get_rect(center=(self.window_size[0] // 2, y)))
-                y += 40
-        self._add_button("menu", "返回菜单", pygame.Rect(280, 600, 200, 46))
+                y += s(40)
+        button_x = (self.window_size[0] - s(200)) // 2
+        self._add_button("menu", "返回菜单", pygame.Rect(button_x, s(600), s(200), s(46)))
 
     def _draw_header(self) -> None:
-        title = self.font_large.render("扫雷", True, TEXT_DARK)
-        self.screen.blit(title, (24, 20))
+        title = self.play_font_large.render("扫雷", True, TEXT_DARK)
+        self.screen.blit(title, (s(24), s(20)))
         info = (
             f"{SIZE_LABELS[self.session.size]}棋盘  "
             f"{DIFFICULTY_LABELS[self.session.difficulty]}难度  "
@@ -413,8 +425,8 @@ class GameApp:
             f"时间 {self._format_time(self.session.elapsed())}  "
             f"分数 {self.session.score}"
         )
-        text = self.font_small.render(info, True, TEXT_DARK)
-        self.screen.blit(text, (24, 60))
+        text = self.play_font_small.render(info, True, TEXT_DARK)
+        self.screen.blit(text, (s(24), s(60)))
 
     def _draw_board(self) -> None:
         board = self.session.board
@@ -437,21 +449,22 @@ class GameApp:
                         text = self.font_cell.render(str(board.counts[row][col]), True, color)
                         self.screen.blit(text, text.get_rect(center=rect.center))
                 elif board.flagged[row][col]:
+                    pole = max(2, self.cell // 16)
                     pygame.draw.polygon(
                         self.screen,
                         FLAG_RED,
                         [
-                            (rect.centerx - 2, rect.top + 6),
-                            (rect.centerx - 2, rect.centery + 2),
-                            (rect.right - 6, rect.top + 12),
+                            (rect.centerx - pole, rect.top + self.cell // 6),
+                            (rect.centerx - pole, rect.centery + pole),
+                            (rect.right - self.cell // 5, rect.top + self.cell // 3),
                         ],
                     )
                     pygame.draw.line(
                         self.screen,
                         TEXT_DARK,
-                        (rect.centerx - 2, rect.top + 6),
-                        (rect.centerx - 2, rect.bottom - 6),
-                        2,
+                        (rect.centerx - pole, rect.top + self.cell // 6),
+                        (rect.centerx - pole, rect.bottom - self.cell // 6),
+                        max(2, self.cell // 16),
                     )
                 if (
                     self.hint_action
@@ -460,44 +473,46 @@ class GameApp:
                     and self.hint_action.row == row
                     and self.hint_action.col == col
                 ):
-                    pygame.draw.rect(self.screen, HINT, rect, 2)
+                    pygame.draw.rect(self.screen, HINT, rect, max(2, self.cell // 16))
 
     def _draw_footer(self) -> None:
-        y = self.window_size[1] - 78
+        y = self.window_size[1] - s(78)
         labels = [("pause", "暂停"), ("restart", "重开"), ("hint", "提示"), ("end", "结束"), ("quit", "退出")]
-        width = 84
-        gap = 10
+        width = s(84)
+        gap = s(10)
         total = len(labels) * width + (len(labels) - 1) * gap
         x = (self.window_size[0] - total) // 2
         for name, label in labels:
-            self._add_button(name, label, pygame.Rect(x, y, width, 36))
+            self._add_button(name, label, pygame.Rect(x, y, width, s(36)), play=True)
             x += width + gap
         hint = "自动演示中，P暂停   R重开" if self.auto_demo else "左键翻开  右键标旗  P暂停  R重开  H提示"
-        text = self.font_small.render(hint, True, TEXT_DARK)
-        self.screen.blit(text, text.get_rect(center=(self.window_size[0] // 2, self.window_size[1] - 24)))
+        text = self.play_font_small.render(hint, True, TEXT_DARK)
+        self.screen.blit(text, text.get_rect(center=(self.window_size[0] // 2, self.window_size[1] - s(24))))
 
     def _draw_overlay(self, title: str, actions: list[tuple[str, str]], extra: str = "") -> None:
         veil = pygame.Surface(self.window_size, pygame.SRCALPHA)
         veil.fill((220, 220, 220, 180))
         self.screen.blit(veil, (0, 0))
-        panel_height = 120 + len(actions) * 50 + (30 if extra else 0)
-        panel_width = min(420, self.window_size[0] - 40)
-        panel = pygame.Rect((self.window_size[0] - panel_width) // 2, 160, panel_width, panel_height)
-        pygame.draw.rect(self.screen, PANEL, panel, border_radius=10)
-        self._blit_center(title, self.font_large, TEXT_DARK, 200)
+        panel_height = s(120) + len(actions) * s(50) + (s(30) if extra else 0)
+        panel_width = min(s(420), self.window_size[0] - s(40))
+        panel = pygame.Rect((self.window_size[0] - panel_width) // 2, s(160), panel_width, panel_height)
+        pygame.draw.rect(self.screen, PANEL, panel, border_radius=s(10))
+        self._blit_center(title, self.play_font_large, TEXT_DARK, s(200))
         if extra:
-            self._blit_center(extra, self.font_small, TEXT_DARK, 238)
-        top = 270 if extra else 250
+            self._blit_center(extra, self.play_font_small, TEXT_DARK, s(238))
+        top = s(270) if extra else s(250)
         for index, (name, label) in enumerate(actions):
             self._add_button(
                 name,
                 label,
-                pygame.Rect(self.window_size[0] // 2 - 100, top + index * 50, 200, 42),
+                pygame.Rect(self.window_size[0] // 2 - s(100), top + index * s(50), s(200), s(42)),
+                play=True,
             )
 
-    def _add_button(self, name: str, label: str, rect: pygame.Rect) -> None:
+    def _add_button(self, name: str, label: str, rect: pygame.Rect, play: bool = False) -> None:
         pygame.draw.rect(self.screen, BUTTON, rect, border_radius=6)
-        text = self.font_mid.render(label, True, BUTTON_TEXT)
+        font = self.play_font_mid if play else self.font_mid
+        text = font.render(label, True, BUTTON_TEXT)
         self.screen.blit(text, text.get_rect(center=rect.center))
         self.buttons.append(Button(name, label, rect))
 
@@ -508,14 +523,17 @@ class GameApp:
     def _resize_for_board(self) -> None:
         rows = self.session.board.rows
         cols = self.session.board.cols
-        self.cell = 36 if cols <= 9 else 30 if cols <= 16 else 24
-        self.origin_x = 24
-        self.origin_y = 120
-        width = max(MENU_SIZE[0], self.origin_x * 2 + cols * self.cell)
-        height = self.origin_y + rows * self.cell + 110
+        base_cell = 36 if cols <= 9 else 30 if cols <= 16 else 24
+        self.cell = s(base_cell)
+        self.origin_x = s(24)
+        self.origin_y = s(120)
+        footer_width = 5 * s(84) + 4 * s(10) + s(48)
+        width = max(s(760), s(24) * 2 + cols * self.cell, footer_width, s(420) + s(40))
+        self.origin_x = (width - cols * self.cell) // 2
+        height = self.origin_y + rows * self.cell + s(110)
         self._set_window((width, height))
-        cell_font = 20 if self.cell >= 30 else 16
-        self.font_cell = pygame.font.Font(str(find_chinese_font()), cell_font)
+        cell_font = s(20 if base_cell >= 30 else 16)
+        self.font_cell = pygame.font.Font(self.font_path, cell_font)
 
     def _set_window(self, size: tuple[int, int]) -> None:
         self.window_size = size

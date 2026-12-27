@@ -23,6 +23,7 @@ def test_menu_select_start_and_quit(record_path):
     app = make_app(record_path)
     try:
         assert app.state == MENU
+        assert app.window_size == (1520, 1360)
         app.draw()
         labels = [button.label for button in app.buttons]
         assert "开始游戏" in labels
@@ -51,6 +52,24 @@ def test_pause_blocks_reveal_and_resume(record_path):
         app.handle_command("resume")
         app.handle_reveal(4, 4)
         assert app.session.board.revealed[4][4] is True
+    finally:
+        teardown_app(app)
+
+
+def test_board_resolution_is_doubled(record_path):
+    app = make_app(record_path)
+    try:
+        app.handle_command("start")
+        assert app.cell == 72
+        app.handle_command("menu")
+        app.handle_command("size-medium")
+        app.handle_command("start")
+        assert app.cell == 60
+        app.handle_command("menu")
+        app.handle_command("size-large")
+        app.handle_command("start")
+        assert app.cell == 48
+        app.draw()
     finally:
         teardown_app(app)
 
