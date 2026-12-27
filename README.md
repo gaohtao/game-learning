@@ -19,6 +19,7 @@
 | 捕鱼大作战 | [`game-fishing/`](game-fishing/) | 本地桌面版捕鱼。可更换背景，1.0 手动开炮，2.0 自动捕鱼并计算提前量。 |
 | 雷霆战机 | [`game-thunder/`](game-thunder/) | 本地桌面版纵版射击。5 关 Boss，P/B 道具升级，地图滚动，可随时切换自动。 |
 | 贪吃蛇 | [`game-snake/`](game-snake/) | 本地桌面版彩色贪吃蛇。1.0 手动，2.0 自动寻路，并讲解队列运动模型。 |
+| 斗地主 | [`game-doudizhu/`](game-doudizhu/) | 本地桌面版斗地主。1.0 手动，2.0 自动，讲解状态机、牌型扫描和手牌价值。 |
 
 ### 2048
 
@@ -163,3 +164,19 @@ python3 run.py
 
 - **教学重点**：蛇怎样用队列移动，自动模式怎样寻路并检查安全空间。
 - **文档**：见 `game-snake/README.md` 与 `game-snake/docs/`。
+
+### 斗地主
+
+- **名称**：斗地主小游戏
+- **目录**：`game-doudizhu/`
+- **简介**：规则仿照欢乐斗地主并做教学简化。1.0 手动叫分和出牌，2.0 自动运行。界面按 2 倍分辨率绘制。
+- **运行**：
+
+```bash
+cd game-doudizhu
+python3 -m pip install -r requirements.txt
+python3 run.py
+```
+
+- **教学重点**：状态机与出牌轮转，牌型扫描，手牌价值与叫分跟牌。
+- **文档**：见 `game-doudizhu/README.md` 与 `game-doudizhu/docs/`。
